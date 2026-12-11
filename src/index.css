@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+  --font-hand: "Caveat", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #fbf2ec;
+  --color-cream-soft: #fff9f5;
+  --color-blush: #f9d8df;
+  --color-crimson: #b81d33;
+  --color-crimson-deep: #8f1426;
+  --color-coral: #e84a5f;
+  --color-ink: #3a2428;
+  --color-ink-muted: #6d5258;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #fbf2ec;
+    color: #3a2428;
+    overflow-x: hidden;
+  }
+}
+
+/* Warm scrapbook paper texture & soft watercolor blush aura matching the Reel */
+.paper-canvas {
+  background-color: #fbf2ec;
+  background-image:
+    radial-gradient(circle at 14% 18%, rgba(249, 200, 212, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 86% 22%, rgba(253, 224, 195, 0.52) 0%, transparent 40%),
+    radial-gradient(circle at 80% 82%, rgba(247, 195, 208, 0.48) 0%, transparent 44%),
+    radial-gradient(circle at 18% 85%, rgba(255, 234, 205, 0.5) 0%, transparent 42%),
+    radial-gradient(rgba(184, 29, 51, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Lined notebook paper for Screen 4 letter card (matching Reel 00:30) */
+.lined-letter-paper {
+  background-color: #fffcf8;
+  background-image:
+    linear-gradient(90deg, transparent 38px, rgba(232, 74, 95, 0.2) 38px, rgba(232, 74, 95, 0.2) 40px, transparent 40px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(184, 29, 51, 0.11) 31px,
+      rgba(184, 29, 51, 0.11) 32px
+    );
+  background-position: 0 0, 0 14px;
+}
+
+/* Chunky retro Canva-style pill button from the Reel */
+.reel-btn-primary {
+  background: linear-gradient(135deg, #c9233a 0%, #a5162a 100%);
+  color: #fff9f5;
+  border: 2.5px solid #59111b;
+  box-shadow: 0 5px 0 #59111b, 0 10px 22px rgba(165, 22, 42, 0.24);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reel-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #59111b, 0 14px 26px rgba(165, 22, 42, 0.3);
+}
+
+.reel-btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #59111b, 0 4px 10px rgba(165, 22, 42, 0.2);
+}
+
+.reel-btn-secondary {
+  background: #fff7f4;
+  color: #8f1426;
+  border: 2.5px solid #59111b;
+  box-shadow: 0 4px 0 #59111b, 0 8px 18px rgba(89, 17, 27, 0.1);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reel-btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #59111b, 0 12px 22px rgba(89, 17, 27, 0.14);
+}
+
+.reel-btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #59111b;
+}
+
+/* Polaroid card shadow & subtle paper grain */
+.polaroid-card {
+  background: #fffdfb;
+  box-shadow:
+    0 12px 26px -6px rgba(72, 30, 38, 0.16),
+    0 3px 8px -2px rgba(72, 30, 38, 0.08);
+  border: 1px solid rgba(184, 29, 51, 0.09);
+}
+
+@keyframes candle-flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(1.08, 0.94) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+.animate-flicker {
+  transform-origin: center bottom;
+  animation: candle-flicker 0.9s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 4.2s ease-in-out infinite;
+}
